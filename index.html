@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Untuk Pacarku — Halaman Romantis</title>
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffeef8;
+      --accent:#ff4da6;
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.6);
+      --radius:20px;
+      --max-width:980px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 10%, var(--bg1), var(--bg2));
+      -webkit-font-smoothing:antialiased;
+      color:#111;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* Card */
+    .card{
+      width:100%;
+      max-width:var(--max-width);
+      border-radius:calc(var(--radius)*1.2);
+      overflow:hidden;
+      box-shadow:0 10px 40px rgba(17,17,17,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+      position:relative;
+    }
+
+    /* Header */
+    .hero{
+      padding:36px 36px 24px 36px;
+      display:flex;
+      gap:24px;
+      align-items:center;
+    }
+    .hero-left{flex:1}
+    .title{
+      font-size:28px;
+      margin:0 0 8px 0;
+      letter-spacing:0.2px;
+    }
+    .subtitle{color:var(--muted); margin:0 0 12px 0}
+
+    /* Floating heart */
+    .heart{
+      width:86px;height:86px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--accent),#ff7ab1);
+      color:white;font-weight:700;box-shadow:0 8px 30px rgba(255,77,166,0.25);
+      transform:translateY(0); animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    /* Gallery */
+    .gallery{
+      display:grid;grid-template-columns:1fr 360px;gap:20px;padding:0 36px 36px 36px;
+    }
+    .slideshow{
+      border-radius:16px;overflow:hidden;position:relative;min-height:360px;background:linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+    }
+    .slides{position:absolute;inset:0}
+    .slides img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;position:absolute;top:0;left:0;transition:opacity .8s ease}
+    .slides img.active{opacity:1}
+
+    .controls{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+    .btn{background:var(--glass);border-radius:999px;padding:8px 12px;border:1px solid rgba(255,255,255,0.5);backdrop-filter: blur(6px);cursor:pointer}
+
+    /* Sidebar */
+    .sidebar{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.45));align-self:flex-start}
+    .name-large{font-size:22px;font-weight:700}
+    .note{font-size:14px;color:var(--muted)}
+
+    /* Typewriter love text */
+    .typewriter{font-weight:600;font-size:16px;min-height:42px}
+
+    /* Floating particle hearts */
+    .particles{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+    .particle{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);opacity:0.9}
+
+    /* Love message modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,10,10,0.45);opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .modal.show{opacity:1;pointer-events:auto}
+    .modal-card{background:white;padding:24px;border-radius:16px;max-width:720px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,0.18);text-align:center}
+    .modal-card h2{margin:0 0 8px 0}
+    .close{position:absolute;right:12px;top:12px;background:transparent;border:0;font-size:18px;cursor:pointer}
+
+    /* uploader small */
+    .uploader{border:2px dashed rgba(255,77,166,0.14);padding:10px;border-radius:12px;text-align:center;font-size:13px;color:var(--muted)}
+    input[type=file]{display:none}
+
+    /* responsive */
+    @media(max-width:900px){
+      .gallery{grid-template-columns:1fr;}
+      .sidebar{order:2}
+      .hero{flex-direction:column;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <!--
+    INSTRUKSI:
+    - Ganti nama di bagian `data-nama` pada elemen .name-large atau lewat variabel JS `NAME`.
+    - Tambahkan foto dengan mengklik tombol "Unggah Foto" (fitur drag & drop dibawah).
+    - Jika ingin memakai file lokal setelah diedit: simpan file ini ke folder bersama dengan foto bernama photo1.jpg, photo2.jpg, etc.
+  -->
+
+  <div class="card" role="main">
+    <div class="hero">
+      <div class="hero-left">
+        <h1 class="title">Untukmu, sayangku</h1>
+        <p class="subtitle">Sebuah laman kecil berisi kenangan dan rasa — kirimkan ini ke pacarmu untuk momen manis.</p>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="heart">❤</div>
+          <div>
+            <div class="name-large" data-nama="NAMA_PACAR">NURI AFRILIYANI</div>
+            <div class="typewriter" id="typewriter">Aku sayang kamu... </div>
+          </div>
+        </div>
+      </div>
+      <div style="width:120px;display:flex;justify-content:flex-end">
+        <button class="btn" id="openNote">Kirim Pesan</button>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="slideshow" id="slideshow">
+        <div class="slides" id="slides">
+          <!-- Default placeholder images. Ganti dengan foto kalian atau gunakan uploader di sidebar. -->
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><rect width='100%' height='100%' fill='%23ffeef8' /><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='%23ff7ab1'>Tambah fotomu di sini</text></svg>" class="active" alt="placeholder">
+        </div>
+        <div class="controls">
+          <button class="btn" id="prev">◀</button>
+          <button class="btn" id="next">▶</button>
+          <button class="btn" id="playPause">⏸</button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="uploader" id="uploader">
+          <label for="fileInput" style="cursor:pointer">📤 Unggah Foto</label>
+          <input id="fileInput" type="file" accept="image/*" multiple />
+          <div style="margin-top:8px;font-size:12px;color:var(--muted)">Tarik & lepas gambar ke sini atau klik untuk memilih.</div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Nama yang tampil</div>
+          <input id="nameInput" placeholder="Masukkan nama pacar" style="padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);width:100%" />
+        </div>
+
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="startAuto">Mulai Animasi</button>
+          <button class="btn" id="reset">Reset</button>
+        </div>
+
+        <div style="margin-top:8px;font-size:13px;color:var(--muted)">Tips: Simpan file ini sebagai <code>romantis.html</code> dan taruh foto di folder yang sama jika ingin berbagi offline.</div>
+      </aside>
+    </div>
+
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Love Message Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="close" id="closeModal">✕</button>
+      <h2>Untukmu, sayangku</h2>
+      <p id="modalText" style="margin:12px 0 18px 0;color:var(--muted)">Ketik pesanmu di bawah lalu tekan kirim.</p>
+      <textarea id="loveText" rows="4" style="width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"></textarea>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+        <button class="btn" id="sendLove">Kirim 💌</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* -- CONFIG -- */
+    const NAME = '';
+    const SLIDE_INTERVAL = 3500;
+
+    // Elements
+    const slidesEl = document.getElementById('slides');
+    const fileInput = document.getElementById('fileInput');
+    const nameInput = document.getElementById('nameInput');
+    const nameLarge = document.querySelector('.name-large');
+    const typewriter = document.getElementById('typewriter');
+    const particles = document.getElementById('particles');
+
+    let slideIndex = 0;
+    let slideTimer = null;
+    let playing = true;
+
+    // Typewriter text phrases
+    const phrases = [
+      'Kamu membuat hari-hariku lebih berwarna.',
+      'Aku ingat setiap tawa yang kita bagikan.',
+      'Terima kasih sudah ada — selalu.',
+      'Selamanya bukan kata kosong jika kamu ada di sana.'
+    ];
+
+    /* Typewriter function */
+    function typeLoop(i=0, char=0, forward=true){
+      const txt = phrases[i];
+      if(forward){
+        typewriter.textContent = txt.slice(0,char);
+        if(char <= txt.length){
+          setTimeout(()=>typeLoop(i,char+1,true),40);
+        }else{
+          setTimeout(()=>typeLoop(i,char-1,false),1000);
+        }
+      }else{
+        typewriter.textContent = txt.slice(0,char);
+        if(char >=0){
+          setTimeout(()=>typeLoop(i,char-1,false),20);
+        }else{
+          setTimeout(()=>typeLoop((i+1)%phrases.length,0,true),400);
+        }
+      }
+    }
+    typeLoop();
+
+    /* Particle hearts */
+    function spawnHeart(){
+      const el = document.createElement('div');
+      el.className = 'particle';
+      el.innerHTML = '❤';
+      const x = Math.random()*100;
+      const y = 100 + Math.random()*40;
+      el.style.left = x+'%';
+      el.style.top = y+'%';
+      el.style.fontSize = (12 + Math.random()*18) + 'px';
+      el.style.opacity = 0.9;
+      particles.appendChild(el);
+      const floatUp = 150 + Math.random()*200;
+      el.animate([
+        { transform: 'translateY(0) scale(1)', opacity:1 },
+        { transform: 'translateY(-'+floatUp+'px) scale(.8)', opacity:0 }
+      ],{duration:3000 + Math.random()*2000, easing:'ease-out'}).onfinish = ()=>el.remove();
+    }
+    setInterval(spawnHeart, 600);
+
+    /* Slideshow controls */
+    function showSlide(i){
+      const imgs = slidesEl.querySelectorAll('img');
+      if(imgs.length===0) return;
+      imgs.forEach((img,idx)=>img.classList.toggle('active', idx===i));
+      slideIndex = (i + imgs.length) % imgs.length;
+    }
+
+    function nextSlide(){
+      showSlide(slideIndex+1);
+    }
+    function prevSlide(){
+      showSlide(slideIndex-1);
+    }
+
+    function startSlideShow(){
+      if(slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(()=>{ if(playing) nextSlide(); }, SLIDE_INTERVAL);
+    }
+    startSlideShow();
+
+    document.getElementById('next').addEventListener('click', ()=>{ nextSlide(); });
+    document.getElementById('prev').addEventListener('click', ()=>{ prevSlide(); });
+    document.getElementById('playPause').addEventListener('click', (e)=>{
+      playing = !playing; e.target.textContent = playing ? '⏸' : '▶';
+    });
+
+    // Upload images
+    fileInput.addEventListener('change', (ev)=>{
+      handleFiles(ev.target.files);
+    });
+
+    const uploader = document.getElementById('uploader');
+    ['dragenter','dragover'].forEach(ev=>uploader.addEventListener(ev,(e)=>{ e.preventDefault(); uploader.style.borderColor = 'rgba(255,77,166,0.35)'; }));
+    ['dragleave','drop'].forEach(ev=>uploader.addEventListener(ev,(e)=>{ e.preventDefault(); uploader.style.borderColor = 'transparent'; }));
+    uploader.addEventListener('drop',(e)=>{ const dt = e.dataTransfer; handleFiles(dt.files); });
+
+    function handleFiles(files){
+      const arr = Array.from(files).filter(f=>f.type.startsWith('image'));
+      if(arr.length===0) return;
+      // clear existing slides
+      slidesEl.innerHTML = '';
+      arr.forEach((file,idx)=>{
+        const img = document.createElement('img');
+        img.alt = file.name;
+        if(idx===0) img.classList.add('active');
+        const reader = new FileReader();
+        reader.onload = (e)=>{ img.src = e.target.result; };
+        reader.readAsDataURL(file);
+        slidesEl.appendChild(img);
+      });
+      showSlide(0);
+    }
+
+    // Name input
+    nameInput.addEventListener('input', (e)=>{
+      const v = e.target.value.trim();
+      nameLarge.textContent = v || 'NAMA PACAR';
+      nameLarge.setAttribute('data-nama', v || 'NAMA PACAR');
+    });
+    if(NAME) { nameLarge.textContent = NAME; nameInput.value = NAME; }
+
+    // Modal logic
+    const modal = document.getElementById('modal');
+    document.getElementById('openNote').addEventListener('click', ()=>{ modal.classList.add('show'); });
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.classList.remove('show'); });
+    document.getElementById('sendLove').addEventListener('click', ()=>{
+      const text = document.getElementById('loveText').value.trim();
+      if(!text) return alert('Ketik pesan singkat dulu ya 💌');
+      modal.classList.remove('show');
+      // show ephemeral confetti hearts
+      for(let i=0;i<18;i++) spawnHeart();
+      alert('Pesan terkirim: "' + text.slice(0,120) + '"');
+    });
+
+    // Small extras
+    document.getElementById('startAuto').addEventListener('click', ()=>{
+      playing = true; startSlideShow();
+      const original = document.querySelector('.heart');
+      original.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:900,iterations:3});
+    });
+    document.getElementById('reset').addEventListener('click', ()=>{
+      slidesEl.innerHTML = '<img src="data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'1200\' height=\'800\'><rect width=\'100%\' height=\'100%\' fill=\'%23ffeef8\' /><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'36\' fill=\'%23ff7ab1\'>Tambah fotomu di sini</text></svg>';
+      showSlide(0);
+      nameInput.value = '';
+      nameLarge.textContent = 'NAMA PACAR';
+    });
+
+    // Allow clicking images to zoom
+    slidesEl.addEventListener('click',(e)=>{
+      const target = e.target;
+      if(target.tagName === 'IMG'){
+        const src = target.src;
+        const w = window.open('','_blank');
+        try{
+          w.document.write('<img src="'+src+'" style="width:100%;height:100%;object-fit:contain;">');
+        }catch(err){ alert('Tidak bisa membuka gambar di tab baru pada beberapa browser.'); }
+      }
+    });
+
+  </script>
+</body>
+</html>
